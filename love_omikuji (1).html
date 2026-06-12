@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恋愛みくじ・竹の豆知識</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body {
+    font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #f5f0e8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px;
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  .card {
+    width: 100%;
+    max-width: 320px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .result {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    color: #b1456a;
+  }
+  .msg {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .bamboo-box {
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+    text-align: left;
+  }
+  .bamboo-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .bamboo-text {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.7;
+  }
+  .timestamp {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #bbb;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="label">今日の恋愛運</div>
+  <div class="result" id="result"></div>
+  <div class="msg" id="msg"></div>
+  <div class="bamboo-box">
+    <div class="bamboo-label">竹の豆知識</div>
+    <div class="bamboo-text" id="bamboo"></div>
+  </div>
+  <div class="timestamp" id="timestamp"></div>
+</div>
+
+<div style="margin-top:32px; text-align:center;">
+  <div style="font-size:12px; color:#999; margin-bottom:8px;">このページへのQRコード</div>
+  <div id="qr"></div>
+</div>
+
+<script>
+const fortunes = [
+  {name:"恋愛大吉", msg:"運命の出会いが近づいています。積極的に行動してみましょう。"},
+  {name:"恋愛中吉", msg:"相手への気持ちを素直に伝えると良い結果に。"},
+  {name:"恋愛小吉", msg:"小さなきっかけが恋を進めるヒントになりそう。"},
+  {name:"恋愛吉", msg:"穏やかで安定した関係が続くでしょう。"},
+  {name:"恋愛末吉", msg:"少し時間をかけて、ゆっくり関係を深めましょう。"},
+  {name:"恋愛凶", msg:"焦らず自分磨きに時間を使うのが吉です。"}
+];
+
+const bambooFacts = [
+  "竹は実は「木」ではなく「草」の仲間に分類されます。",
+  "竹は成長が非常に速く、1日で1m以上伸びる種類もあります。",
+  "日本には約600種類の竹が自生しているといわれています。",
+  "竹は数十年に一度だけ花を咲かせ、その後一斉に枯れることがあります。",
+  "竹は弾力性が高く、古くから建材や工芸品に広く使われてきました。",
+  "パンダの主食である竹は、栄養が少ないため一日中食べ続ける必要があります。",
+  "竹は成長すると硬さが増しますが、太さは最初からほとんど変わりません。",
+  "七夕に竹や笹を飾る風習は、その生命力の強さに由来するといわれています。"
+];
+
+// ページを開くたびにランダムに選択
+const f = fortunes[Math.floor(Math.random() * fortunes.length)];
+const b = bambooFacts[Math.floor(Math.random() * bambooFacts.length)];
+
+document.getElementById('result').textContent = f.name;
+document.getElementById('msg').textContent = f.msg;
+document.getElementById('bamboo').textContent = b;
+
+const now = new Date();
+document.getElementById('timestamp').textContent =
+  now.toLocaleString('ja-JP');
+
+// このページ自体のURLでQRコードを生成
+new QRCode(document.getElementById('qr'), {
+  text: window.location.href,
+  width: 140,
+  height: 140
+});
+</script>
+
+</body>
+</html>
